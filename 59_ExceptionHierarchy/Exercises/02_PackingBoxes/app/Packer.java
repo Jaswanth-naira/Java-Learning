@@ -3,7 +3,10 @@ public class Packer
 {
     public Item unpack(Item item)
     {
-        Box box = (Box) item;
-        return box.getInside();
+        if (item instanceof Box box)
+        {
+            return box.getInside();
+        }
+        throw new NotABoxException(item.getName() + " is not a box");
     }
 }
